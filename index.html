@@ -20,18 +20,37 @@ pre{background:#eaf2f7;padding:10px;border-radius:8px;white-space:pre-wrap;font-
 <script>
 const F=[
 {t:"Mécanique ventilatoire",
-cours:`<h3>1. Équation du mouvement</h3><p>Patient passif : <b>P voies aériennes = Résistance × Débit + Volume / Compliance + PEP totale</b>.</p>
-<pre>Pression (volume contrôlé, débit constant)
- Pcrête      /|
-            / |___ Pplat (pause inspiratoire, débit nul)
-      _____/      \\
- PEP__|            \\____
+cours:`<h3>1. L'idée de départ</h3>
+<p>Le respirateur pousse de l'air dans les poumons. Pour cela, il doit vaincre deux obstacles : le <b>frottement de l'air dans les tuyaux</b> (sonde, bronches) et l'<b>élasticité</b> du poumon et du thorax, comme quand on gonfle un ballon. La mécanique ventilatoire sert à savoir lequel pose problème.</p>
+<p>Les pressions se mesurent en <b>cmH2O</b> (centimètres d'eau).</p>
 
- Pcrête − Pplat = résistances
- Pplat − PEPtot = pression motrice</pre>
-<h3>2. Calculs</h3><p>Compliance statique = Vt / (Pplat − PEPtot).<br>Résistance = (Pcrête − Pplat) / Débit en L/s.</p>
-<h3>3. PEP intrinsèque</h3><p>Si l'expiration n'est pas terminée quand l'insufflation suivante commence, de l'air est piégé. On la suspecte si le débit expiratoire ne revient pas à zéro et on la mesure par une pause expiratoire. Risques : hypotension, barotraumatisme, efforts inefficaces.</p>
-<h3>4. Limite de la pression plateau</h3><p>Elle concerne le système poumon + paroi. La pression transpulmonaire = pression alvéolaire − pression pleurale (estimée par la pression œsophagienne). En cas d'obésité ou d'hyperpression abdominale, une partie du plateau sert à distendre la paroi.</p>`,
+<h3>2. Les réglages</h3>
+<p><b>Vt (volume courant)</b> : volume d'air insufflé à chaque cycle, en ml. Repère : 6 à 8 ml/kg de poids prédit ; environ 6 en cas de SDRA (syndrome de détresse respiratoire aiguë : poumons inflammatoires et inondés).</p>
+<p><b>Poids prédit</b> : poids théorique calculé avec la taille, car la taille des poumons ne grossit pas avec le poids.<br>Homme : 50 + 0,91 × (taille en cm − 152,4)<br>Femme : 45,5 + 0,91 × (taille en cm − 152,4)</p>
+<p><b>FR (fréquence respiratoire)</b> : cycles par minute. Souvent 12 à 20, jusqu'à 35 dans le SDRA.</p>
+<p><b>FiO2</b> : part d'oxygène dans le gaz inspiré, de 21 % (air) à 100 %. On règle le minimum nécessaire pour l'objectif de SpO2 (souvent 92 à 96 %, 88 à 95 % dans le SDRA).</p>
+<p><b>PEP (pression expiratoire positive)</b> : pression maintenue à la fin de l'expiration pour éviter que les alvéoles se referment. Souvent 5 cmH2O au départ, plus dans le SDRA.</p>
+<p><b>Débit</b> : vitesse à laquelle l'air entre, en L/min. Souvent 40 à 60 en volume contrôlé.</p>
+
+<h3>3. Les pressions mesurées</h3>
+<pre>Pression
+ Pcrête      /|
+            / |___ Pplat
+      _____/      |
+ PEP__|           |____
+      inspiration | pause | expiration</pre>
+<p><b>Pcrête (pression de crête)</b> : pression maximale, quand l'air circule. Elle additionne frottement, élasticité et PEP. Pas de norme isolée : on surveille son évolution.</p>
+<p><b>Pplat (pression de plateau)</b> : pression après une pause en fin d'inspiration. L'air ne bouge plus, donc le frottement disparaît : elle reflète la pression dans les alvéoles. Se mesure chez un patient sans efforts respiratoires. Objectif : 30 cmH2O maximum.</p>
+<p><b>PEP totale</b> : pression réelle dans les alvéoles en fin d'expiration, mesurée par une pause expiratoire.</p>
+<p><b>PEP intrinsèque</b> : PEP totale − PEP réglée. C'est de l'air resté piégé parce que l'expiration n'a pas eu le temps de finir (typique de la BPCO et de l'asthme). Normale : 0. Conséquences possibles : chute de tension, lésion du poumon par surpression.</p>
+
+<h3>4. Les trois calculs</h3>
+<p><b>Pression motrice = Pplat − PEP totale</b> (cmH2O)<br>C'est la pression qu'il faut ajouter pour faire entrer le Vt, donc l'étirement imposé au poumon à chaque cycle. Repère : moins de 15 cmH2O (seuil indicatif).</p>
+<p><b>Compliance = Vt / pression motrice</b> (ml/cmH2O)<br>C'est la souplesse : combien de ml entrent pour 1 cmH2O. Repère chez l'adulte ventilé aux poumons sains : environ 50 à 80. Basse = poumon ou thorax raide (SDRA, œdème, fibrose, obésité, ventre tendu).</p>
+<p><b>Résistance = (Pcrête − Pplat) / débit</b> (cmH2O/L/s)<br>C'est la gêne au passage de l'air. Repère chez un patient intubé : environ 5 à 15. Élevée = sécrétions, sonde coudée ou mordue, bronchospasme.<br>Attention : le débit doit être en L/s (60 L/min = 1 L/s), mesuré en volume contrôlé à débit constant.</p>
+
+<h3>5. Pour raisonner</h3>
+<p>Pcrête monte et Pplat stable : problème de <b>résistance</b> (les tuyaux).<br>Pcrête et Pplat montent ensemble : problème de <b>compliance</b> (poumon ou paroi), ou air piégé.</p>`,
 qcm:[
 {q:"Vt 420 ml, PEP totale 10, Pplat 28, Pcrête 38, débit 60 L/min.",c:["Pression motrice = 18 cmH2O","Compliance ≈ 23 ml/cmH2O","Résistance = 10 cmH2O/L/s","Compliance = 15 ml/cmH2O"],ok:[0,1,2],e:"28−10 = 18 ; 420/18 ≈ 23 ; (38−28)/1 L/s = 10."},
 {q:"Qu'est-ce qui oriente vers une PEP intrinsèque ?",c:["Débit expiratoire non nul en fin d'expiration","Efforts du patient sans cycle déclenché","Allongement du temps expiratoire","Hypotension chez un BPCO ventilé"],ok:[0,1,3],e:"Allonger le temps expiratoire la réduit."}],
