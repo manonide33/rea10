@@ -28,11 +28,22 @@ const themes=l=>[...new Set(l.map(x=>x.theme))];
 function liste(t){page.innerHTML="<h2>"+t+"</h2>";cours.filter(c=>c.theme===t).forEach(c=>bouton(c.titre,()=>lire(c),page).className="liste")}
 function lire(c){page.innerHTML="";bouton("← Retour",()=>liste(c.theme),page);page.insertAdjacentHTML("beforeend",'<div class="carte"><h2>'+c.titre+"</h2>"+c.html+"</div>");scrollTo(0,0)}
 function menu(){page.innerHTML="<h2>QCM</h2>";bouton("🔀 Tout mélanger",()=>quiz(qcm),page).className="liste";themes(qcm).forEach(t=>bouton(t,()=>quiz(qcm.filter(q=>q.theme===t)),page).className="liste")}
-function quiz(l){page.innerHTML="";bouton("← Retour",menu,page);[...l].sort(()=>Math.random()-.5).forEach(x=>{
-const d=document.createElement("div");d.className="carte";d.innerHTML="<b>"+x.q+"</b>"+x.r.map(r=>'<label><input type="checkbox"> '+r+"</label>").join("");
+function quiz(l){
+const s=[...l].sort(()=>Math.random()-.5);let i=0,score=0;
+function voir(){
+const x=s[i];page.innerHTML="";bouton("← Quitter",menu,page);
+const d=document.createElement("div");d.className="carte";
+d.innerHTML="<p>Question "+(i+1)+" / "+s.length+"</p><b>"+x.q+"</b>"+x.r.map(r=>'<label><input type="checkbox"> '+r+"</label>").join("");
 const res=document.createElement("p");
-bouton("Corriger",()=>{const c=[...d.querySelectorAll("input")].flatMap((i,n)=>i.checked?[n]:[]);res.textContent=(String(c)===String(x.ok)?"✅ Juste. ":"❌ Réponse : "+x.ok.map(n=>x.r[n]).join(", ")+". ")+x.e},d);
-d.appendChild(res);page.appendChild(d)})}
+const b=bouton("Corriger",()=>{
+const c=[...d.querySelectorAll("input")].flatMap((e,n)=>e.checked?[n]:[]);
+const juste=String(c)===String(x.ok);if(juste)score++;
+res.textContent=(juste?"✅ Juste. ":"❌ Réponse : "+x.ok.map(n=>x.r[n]).join(" + ")+". ")+x.e;
+b.remove();
+bouton(i<s.length-1?"Question suivante →":"Voir mon score",()=>{i++;if(i<s.length)voir();else{page.innerHTML="<h2>Score : "+score+" / "+s.length+"</h2>";bouton("Retour aux QCM",menu,page)}},d);
+scrollBy(0,200)},d);
+d.appendChild(res);page.appendChild(d)}
+voir()}
 themes(cours).forEach(t=>bouton(t,()=>liste(t),nav));
 bouton("QCM",menu,nav);
 liste(themes(cours)[0]);
