@@ -1,27 +1,35 @@
 {
-const meds=[
-["Noradrénaline","Catécholamine vasopressive : elle resserre les vaisseaux et remonte la pression artérielle.","0,05 à 1 µg/kg/min ou plus, adaptée à la PAM (souvent ≥ 65 mmHg). Seringue de 48 ml.","Troubles du rythme, ischémie des extrémités, nécrose en cas d'extravasation.","PA invasive, scope, extrémités, point de perfusion, diurèse. Voie dédiée, pas de bolus, relais sans interruption."],
-["Adrénaline","Catécholamine qui augmente la force et la fréquence du cœur, resserre les vaisseaux et ouvre les bronches.","Anaphylaxie adulte : 0,5 mg IM. Arrêt cardiaque : 1 mg IV toutes les 3 à 5 min. Continu : 0,05 à 1 µg/kg/min.","Tachycardie, troubles du rythme, hyperglycémie, hausse des lactates.","Scope, PA, glycémie, lactates."],
-["Dobutamine","Inotrope : elle augmente la force de contraction du cœur.","2 à 20 µg/kg/min.","Tachycardie, troubles du rythme, hypotension.","Scope, PA, diurèse, marbrures, débit cardiaque."],
-["Propofol","Hypnotique : il fait dormir, sans traiter la douleur.","Sédation : 0,3 à 4 mg/kg/h. Solution à 1 % = 10 mg/ml.","Hypotension, dépression respiratoire, hypertriglycéridémie, syndrome de perfusion du propofol (acidose, atteinte du muscle et du cœur).","PA, score de sédation (RASS), triglycérides, CPK. Tubulure changée au moins toutes les 12 h."],
-["Midazolam","Benzodiazépine : sédative, anxiolytique et anticonvulsivante.","Sédation : 0,02 à 0,2 mg/kg/h.","Dépression respiratoire, hypotension, accumulation, retard de réveil, confusion.","RASS, respiration, PA. Antidote : flumazénil (prudence)."],
-["Sufentanil","Morphinique puissant : il traite la douleur.","0,1 à 0,5 µg/kg/h.","Dépression respiratoire, constipation, hypotension, bradycardie.","Douleur (BPS si patient intubé), transit, respiration. Antidote : naloxone."],
-["Kétamine","Anesthésique qui endort et soulage la douleur, avec peu d'effet sur la pression.","Induction : 1 à 2 mg/kg IV.","Hallucinations, hypertension, tachycardie, hypersalivation.","PA, scope, comportement au réveil."],
-["Rocuronium","Curare non dépolarisant : il paralyse les muscles, sans endormir ni soulager.","Intubation en séquence rapide : 1 à 1,2 mg/kg IV.","Allergie, paralysie prolongée.","Toujours avec une sédation. TOF. Antidote : sugammadex."],
-["Suxaméthonium","Curare dépolarisant d'action très rapide et courte.","Intubation en séquence rapide : 1 mg/kg IV.","Hyperkaliémie, hyperthermie maligne, allergie, bradycardie.","Contre-indiqué si hyperkaliémie, brûlure ou immobilisation prolongée, maladie musculaire, antécédent d'hyperthermie maligne."]
-];
-const mix=a=>[...a].sort(()=>Math.random()-.5);
-const add=(theme,q,r,ok,e)=>qcm.push({theme,q,r,ok,e});
-const choix=(theme,q,bon,autres,e)=>{const r=mix([bon,...mix(autres).slice(0,3)]);add(theme,q,r,[r.indexOf(bon)],e)};
-meds.forEach(m=>{
-const [nom,def,dose,eff,surv]=m;
-cours.push({theme:"Médicaments",titre:nom,html:"<h3>Définition</h3><p>"+def+"</p><h3>Dose adulte</h3><p>"+dose+"</p><h3>Effets indésirables</h3><p>"+eff+"</p><h3>Surveillance</h3><p>"+surv+"</p><p><em>À vérifier avec la prescription et le protocole du service.</em></p>"});
-const a=meds.filter(x=>x!==m);
-choix("Médicaments","Quel médicament correspond à : « "+def+" » ?",nom,a.map(x=>x[0]),def);
-choix("Médicaments","Effets indésirables de : "+nom+" ?",eff,a.map(x=>x[3]),eff);
-choix("Médicaments","Surveillance de : "+nom+" ?",surv,a.map(x=>x[4]),surv);
-});
-add("Calcul de dose","Propofol 1 % (10 mg/ml), 70 kg, 2 mg/kg/h. Vitesse ?",["7 ml/h","14 ml/h","28 ml/h"],[1],"2 × 70 = 140 mg/h, divisé par 10 = 14 ml/h.");
-add("Calcul de dose","Dobutamine 250 mg dans 50 ml, 70 kg, 5 µg/kg/min. Vitesse ?",["2,1 ml/h","4,2 ml/h","8,4 ml/h"],[1],"5 × 70 × 60 = 21 mg/h. Concentration 5 mg/ml : 4,2 ml/h.");
-add("Calcul de dose","Rocuronium 1,2 mg/kg pour 80 kg. Dose ?",["48 mg","80 mg","96 mg"],[2],"1,2 × 80 = 96 mg.");
+const note="<p><em>Doses adultes indicatives, à vérifier avec la prescription et le protocole du service.</em></p>";
+const courbe=`<svg viewBox="0 0 320 180" width="100%" fill="none" stroke="currentColor"><path d="M40 15V150H305"/><path d="M40 30Q75 100 110 90Q145 125 180 120Q215 142 290 146" stroke-width="3"/><path d="M40 90H110V150M40 120H180V150" stroke-dasharray="4"/><g fill="currentColor" stroke="none" font-size="11"><text x="5" y="33">100 %</text><text x="10" y="93">50 %</text><text x="10" y="123">25 %</text><text x="80" y="167">1 demi-vie</text><text x="155" y="167">2 demi-vies</text><text x="120" y="25">Quantité dans le sang</text></g></svg>`;
+
+cours.push({theme:"Médicaments",titre:"Comprendre les termes (à lire en premier)",html:`
+<h3>Le temps</h3>
+<p><b>Délai d'action</b> : temps entre l'injection et le début de l'effet.</p>
+<p><b>Pic d'action</b> : moment où l'effet est maximal.</p>
+<p><b>Durée d'action</b> : temps pendant lequel l'effet se voit.</p>
+<p><b>Demi-vie</b> : temps nécessaire pour que la concentration du médicament dans le sang diminue de moitié.</p>
+${courbe}
+<p>Exemple : avec une demi-vie de 2 h, il reste 50 % après 2 h et 25 % après 4 h. Il faut environ 5 demi-vies pour l'éliminer presque entièrement, et aussi 5 demi-vies de perfusion continue pour atteindre un taux stable.</p>
+<p>Durée d'action et demi-vie sont différentes : un médicament peut ne plus faire effet parce qu'il s'est réparti dans les tissus, tout en restant dans le corps. Après une longue perfusion, il peut s'accumuler.</p>
+<h3>Le mécanisme</h3>
+<p><b>Récepteur</b> : « serrure » sur une cellule. <b>Agoniste</b> : il active la serrure. <b>Antagoniste</b> : il la bloque.</p>
+<p><b>Récepteurs adrénergiques</b> : alpha 1 (vaisseaux : ils se resserrent), bêta 1 (cœur : plus fort et plus rapide), bêta 2 (bronches et certains vaisseaux : ils s'ouvrent).</p>
+<h3>Le devenir</h3>
+<p><b>Métabolisme</b> : transformation du médicament, souvent par le foie.</p>
+<p><b>Élimination</b> : sortie du corps, souvent par les reins (urines) ou la bile.</p>
+<p><b>Métabolite actif</b> : produit de la transformation qui agit encore.</p>
+<h3>Les doses</h3>
+<p><b>Bolus</b> : dose injectée en une fois. <b>Induction</b> : dose pour endormir. <b>Entretien</b> : perfusion continue pour maintenir l'effet.</p>`});
+
+[
+["Noradrénaline","Amine vasopressive","Agoniste surtout des récepteurs <b>alpha 1</b> : les vaisseaux se resserrent et la PA monte. Elle active aussi un peu les <b>bêta 1</b> du cœur.","1 à 2 min","1 à 2 min après l'arrêt","Environ 2 à 3 min","Vaisseaux et cœur","Enzymes MAO et COMT (foie, reins, terminaisons nerveuses)","Urines, sous forme transformée","Choc : débuter vers 0,05 à 0,1 µg/kg/min et augmenter par paliers selon la PAM. Pas de bolus sauf prescription et protocole spécifiques.","0,05 à 1 µg/kg/min ou plus, selon l'objectif de PAM. Seringue de 48 mL.","Troubles du rythme, ischémie des extrémités, nécrose si extravasation.","PA invasive, scope, extrémités, point de perfusion, diurèse. Voie dédiée, relais sans interruption."],
+["Adrénaline","Amine d'urgence","Agoniste <b>alpha 1</b> (resserre les vaisseaux), <b>bêta 1</b> (accélère et renforce le cœur) et <b>bêta 2</b> (ouvre les bronches, freine la libération des médiateurs de l'allergie).","Immédiat en IV, quelques minutes en IM","Environ 5 à 10 min","Environ 2 à 3 min","Cœur, vaisseaux, bronches","Enzymes MAO et COMT (foie, reins, terminaisons nerveuses)","Urines","Arrêt cardiaque : 1 mg IV ou intra-osseux toutes les 3 à 5 min.<br>Anaphylaxie : 0,5 mg IM dans la cuisse, à répéter après 5 min si besoin.","Perfusion continue : 0,05 à 1 µg/kg/min.","Tachycardie, troubles du rythme, hyperglycémie, hausse des lactates.","Scope, PA, glycémie, lactates."],
+["Dobutamine","Amine inotrope","Agoniste surtout <b>bêta 1</b> : le cœur se contracte plus fort. Effet bêta 2 modéré : des vaisseaux se dilatent, la PA peut baisser.","1 à 2 min","Moins de 10 min","Environ 2 min","Cœur surtout","Foie et autres tissus (enzyme COMT)","Urines","Pas de bolus. Débuter vers 2 à 5 µg/kg/min.","2 à 20 µg/kg/min selon la réponse.","Tachycardie, troubles du rythme, hypotension.","Scope, PA, diurèse, marbrures, débit cardiaque."],
+["Propofol","Hypnotique","Renforce l'action du <b>GABA</b>, principal frein du cerveau, sur son récepteur GABA-A. Il n'est pas antalgique.","30 à 45 s","5 à 10 min après un bolus","Répartition : 2 à 4 min. Élimination : environ 4 à 7 h, plus après une longue perfusion","Cerveau","Foie surtout, et aussi hors du foie","Urines","Induction : 1,5 à 2,5 mg/kg IV. Réduire chez le sujet âgé ou instable (par exemple 1 mg/kg).","Sédation : 0,3 à 4 mg/kg/h. Solution à 1 % = 10 mg/mL.","Hypotension, apnée, hypertriglycéridémie, syndrome de perfusion du propofol.","PA, RASS, triglycérides, CPK. Tubulure changée au moins toutes les 12 h."],
+["Midazolam","Hypnotique (benzodiazépine)","Se fixe sur le récepteur <b>GABA-A</b> et renforce le frein du GABA : sédation, anxiolyse, effet anticonvulsivant.","2 à 3 min en IV","Environ 30 à 80 min après une dose unique","Environ 2 à 6 h, bien plus en réanimation","Cerveau","Foie (métabolite actif)","Reins","Induction : 0,2 à 0,3 mg/kg IV.<br>État de mal convulsif : 10 mg IM si plus de 40 kg.","Sédation : 0,02 à 0,2 mg/kg/h.","Dépression respiratoire, hypotension, accumulation, retard de réveil, confusion.","RASS, respiration, PA. Antidote : flumazénil (prudence, risque de convulsions)."],
+["Sufentanil","Antalgique morphinique","Agoniste des récepteurs opioïdes <b>mu</b> du cerveau et de la moelle : il bloque la transmission de la douleur.","2 à 3 min","Environ 30 min après une dose unique","Environ 2,5 à 3 h","Cerveau et moelle épinière","Foie","Urines surtout","Induction : 0,2 à 0,3 µg/kg IV.","0,1 à 0,5 µg/kg/h.","Dépression respiratoire, constipation, hypotension, bradycardie.","Douleur (BPS si intubé), transit, respiration. Antidote : naloxone."],
+["Kétamine","Hypnotique et antalgique","Antagoniste des récepteurs <b>NMDA</b> : il bloque le glutamate, un messager excitateur du cerveau.","Moins de 1 min en IV","5 à 15 min","Environ 2 à 3 h","Cerveau et moelle épinière","Foie (métabolite actif)","Urines","Induction : 1 à 2 mg/kg IV.","En complément antalgique : environ 0,1 à 0,5 mg/kg/h.","Hallucinations, hypertension, tachycardie, hypersalivation.","PA, scope, comportement au réveil."],
+["Rocuronium","Curare non dépolarisant","<b>Antagoniste</b> des récepteurs nicotiniques de la jonction entre le nerf et le muscle : il prend la place de l'acétylcholine, le muscle ne se contracte plus.","60 à 90 s à forte dose","60 à 90 min ou plus à la dose d'intubation rapide","Environ 1 à 2 h","Muscles striés, dont le diaphragme","Peu transformé, capté par le foie","Bile surtout, reins en partie","Intubation en séquence rapide : 1 à 1,2 mg/kg IV.","Si curarisation prolongée : environ 0,3 à 0,6 mg/kg/h, ajustée au TOF.","Allergie, paralysie prolongée.","Toujours avec sédation et analgésie. TOF. Antidote : sugammadex."],
+["Suxaméthonium","Curare dépolarisant","<b>Agoniste</b> des récepteurs nicotiniques : il imite l'acétylcholine et reste fixé. Le muscle se contracte brièvement (fasciculations) puis reste paralysé.","45 à 60 s","5 à 10 min","Moins de 1 min","Muscles striés","Pseudocholinestérases du plasma (fabriquées par le foie)","Urines, sous forme transformée","Intubation en séquence rapide : 1 mg/kg IV.","Pas de dose d'entretien.","Hyperkaliémie, hyperthermie maligne, allergie, bradycardie.","Contre-indiqué si hyperkaliémie, brûlure ou immobilisation prolongée, maladie musculaire, antécédent d'hyperthermie maligne."]
+].forEach(([nom,classe,meca,delai,duree,demi,cible,metab,elim,urg,entr,ei,surv])=>cours.push({theme:"Médicaments",titre:nom,html:`<p><b>${classe}</b></p><h3>Mécanisme d'action</h3><p>${meca}</p><h3>Cinétique</h3><p>Délai : ${delai}<br>Durée d'action : ${duree}<br>Demi-vie : ${demi}</p><h3>Organes</h3><p>Agit sur : ${cible}<br>Transformé par : ${metab}<br>Éliminé par : ${elim}</p><h3>Dose d'urgence ou d'initiation</h3><p>${urg}</p><h3>Dose d'entretien</h3><p>${entr}</p><h3>Effets indésirables</h3><p>${ei}</p><h3>Surveillance</h3><p>${surv}</p>${note}`}));
 }
