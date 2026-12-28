@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réa 10 min</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:600px;padding:16px;background:#f3f6f8;color:#16232e;line-height:1.55}
+.c{background:#fff;border-radius:14px;padding:16px;margin:12px 0}
+button,summary{font-size:16px;padding:12px;margin:6px 0;border:1px solid #bcd;border-radius:10px;background:#fff;color:#16232e}
+button{display:block;width:100%;text-align:left}
+label{display:block;padding:8px;border-radius:8px}
+pre{background:#eaf2f7;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:13px}
+.ok{background:#d8f3dc}.ko{background:#ffe0e0}
+</style>
+</head>
+<body>
+<h1>Réa 10 min</h1>
+<div id="app"></div>
+<script>
+const F=[
+{t:"Mécanique ventilatoire",
+cours:`<h3>1. Équation du mouvement</h3><p>Patient passif : <b>P voies aériennes = Résistance × Débit + Volume / Compliance + PEP totale</b>.</p>
+<pre>Pression (volume contrôlé, débit constant)
+ Pcrête      /|
+            / |___ Pplat (pause inspiratoire, débit nul)
+      _____/      \\
+ PEP__|            \\____
+
+ Pcrête − Pplat = résistances
+ Pplat − PEPtot = pression motrice</pre>
+<h3>2. Calculs</h3><p>Compliance statique = Vt / (Pplat − PEPtot).<br>Résistance = (Pcrête − Pplat) / Débit en L/s.</p>
+<h3>3. PEP intrinsèque</h3><p>Si l'expiration n'est pas terminée quand l'insufflation suivante commence, de l'air est piégé. On la suspecte si le débit expiratoire ne revient pas à zéro et on la mesure par une pause expiratoire. Risques : hypotension, barotraumatisme, efforts inefficaces.</p>
+<h3>4. Limite de la pression plateau</h3><p>Elle concerne le système poumon + paroi. La pression transpulmonaire = pression alvéolaire − pression pleurale (estimée par la pression œsophagienne). En cas d'obésité ou d'hyperpression abdominale, une partie du plateau sert à distendre la paroi.</p>`,
+qcm:[
+{q:"Vt 420 ml, PEP totale 10, Pplat 28, Pcrête 38, débit 60 L/min.",c:["Pression motrice = 18 cmH2O","Compliance ≈ 23 ml/cmH2O","Résistance = 10 cmH2O/L/s","Compliance = 15 ml/cmH2O"],ok:[0,1,2],e:"28−10 = 18 ; 420/18 ≈ 23 ; (38−28)/1 L/s = 10."},
+{q:"Qu'est-ce qui oriente vers une PEP intrinsèque ?",c:["Débit expiratoire non nul en fin d'expiration","Efforts du patient sans cycle déclenché","Allongement du temps expiratoire","Hypotension chez un BPCO ventilé"],ok:[0,1,3],e:"Allonger le temps expiratoire la réduit."}],
+cas:[
+["Homme de 1,70 m, SDRA, avec les valeurs du QCM 1. Calcule le poids prédit et le Vt en ml/kg.","50 + 0,91 × (170 − 152,4) ≈ 66 kg. 420 ml ≈ 6,4 ml/kg."],
+["La pression motrice est à 18. Quelle piste discuter avec le médecin ?","Baisser le Vt. À 360 ml et compliance inchangée : 360/23 ≈ 16 cmH2O. Surveiller PaCO2 et pH. La PEP se réévalue aussi selon son effet sur la compliance, l'oxygénation et l'hémodynamique."],
+["Brutalement : Pcrête 55, Pplat 29, SpO2 en baisse. Ton raisonnement ?","L'écart passe de 10 à 26 : problème résistif (sécrétions, sonde coudée ou mordue, bronchospasme). Devant une désaturation : appeler, évaluer le patient, vérifier sonde et circuit, ventiler au ballon si besoin."]]},
+{t:"Hémodynamique et débit cardiaque",
+cours:`<h3>1. Les équations</h3><pre>DC = VES × FC
+PAM − POD = DC × RVS
+TaO2 = DC × CaO2
+CaO2 = 1,34 × Hb(g/dl) × SaO2 + 0,003 × PaO2</pre>
+<h3>2. Frank-Starling</h3><pre>VES |           ______  plateau : précharge-indépendant
+    |        /
+    |     /   pente : précharge-dépendant
+    |___/________________ précharge</pre>
+<p>Être précharge-dépendant ne veut pas dire qu'il faut remplir : il faut aussi une hypoperfusion et un bénéfice supérieur au risque.</p>
+<h3>3. Lever de jambes passif</h3><p>Il simule un remplissage réversible. Une hausse d'au moins 10 % de l'ITV ou du débit prédit la réponse. La PAM seule ne suffit pas.</p>
+<h3>4. Échographie</h3><p>VES = surface de la chambre de chasse (π × d²/4) × ITV sous-aortique. La FEVG est un rapport (VES / volume télédiastolique) : ce n'est pas un débit, et elle dépend des conditions de charge.</p>`,
+qcm:[
+{q:"Qu'est-ce qui augmente le plus le transport en O2 d'un patient à SaO2 95 %, Hb 7 g/dl, débit bas ?",c:["Augmenter la PaO2 de 90 à 200 mmHg","Augmenter le débit cardiaque de 30 %","Augmenter l'Hb de 7 à 9 g/dl","Aucune de ces mesures ne change le TaO2"],ok:[1],e:"Débit : +30 %. Hb de 7 à 9 : environ +28 %. PaO2 : gain d'environ 5 % (dissous et saturation). Cela ne dit pas quelle mesure est indiquée."},
+{q:"À propos de la FEVG :",c:["Une FEVG à 60 % garantit un débit normal","Elle dépend de la postcharge","Une FEVG basse peut coexister avec un débit conservé","Elle mesure la précharge"],ok:[1,2],e:"Un ventricule dilaté peut éjecter un volume normal avec une FEVG basse."}],
+cas:[
+["Choc septique, PAM 58, FC 120, FEVG 60 %, diamètre de chambre de chasse 2 cm, ITV 12 cm. Calcule le débit.","Surface 3,14 cm² × 12 ≈ 38 ml. × 120 ≈ 4,5 L/min. VES bas malgré une FEVG normale."],
+["Au lever de jambes, l'ITV passe de 12 à 14,5 cm. Conclusion ?","+21 % : précharge-dépendant. Un remplissage se discute, avec réévaluation du débit, de la perfusion et de la tolérance."],
+["Après remplissage : débit 6 L/min, PAM 58. Et maintenant ?","PAM basse avec débit correct : vasoplégie. La noradrénaline est le vasopresseur de première intention, cible initiale de PAM 65 mmHg, sur prescription. Elle ne doit pas attendre la fin du remplissage."]]}
+];
+const A=document.getElementById('app');
+function home(){A.innerHTML=F.map((f,i)=>`<button onclick="show(${i})">${f.t}</button>`).join('');scrollTo(0,0)}
+function show(i){const f=F[i];
+A.innerHTML=`<button onclick="home()">← Accueil</button><div class="c"><h2>${f.t}</h2>${f.cours}</div>`+
+f.qcm.map((q,n)=>`<div class="c" id="q${n}"><b>QCM ${n+1} (plusieurs réponses possibles)</b><p>${q.q}</p>${q.c.map(c=>`<label><input type="checkbox"> ${c}</label>`).join('')}<button onclick="corr(${i},${n})">Corriger</button><p></p></div>`).join('')+
+`<div class="c"><b>Cas clinique</b>${f.cas.map(c=>`<p>${c[0]}</p><details><summary>Voir la réponse</summary><p>${c[1]}</p></details>`).join('')}</div>`;scrollTo(0,0)}
+function corr(i,n){const q=F[i].qcm[n],d=document.getElementById('q'+n);
+d.querySelectorAll('label').forEach((l,j)=>{const bon=q.ok.includes(j);l.className=bon?'ok':(l.firstChild.checked?'ko':'')});
+d.lastElementChild.textContent=q.e}
+home();
+</script>
+</body>
+</html>
