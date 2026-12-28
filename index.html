@@ -1,7 +1,3 @@
-Building the new index.html.
-Rewriting the page without the earlier content.
-Décision sur la réécriture du fichier.Voici une nouvelle version en forme de site : onglets par thème, liste des cours, schémas dessinés et onglet QCM. Elle contient un cours par thème pour valider la présentation avant d'en ajouter. Ses cours et QCM sont réécrits, donc garde une copie de ton fichier actuel.
-Dans index.html, clique sur le crayon, efface tout, colle ceci, puis Commit changes :
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -16,97 +12,30 @@ button{font:inherit;border:0;border-radius:8px;padding:9px 13px;background:#dbe9
 main{max-width:720px;margin:auto;padding:14px}
 .carte{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
 .liste{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}
-svg{width:100%;height:auto;background:#fafcfd;border-radius:8px}
-svg text{font-size:13px;fill:#1d2b36}
+svg{width:100%;height:auto}svg text{font-size:12px;fill:#1d2b36}
 label{display:block;margin:7px 0}
 </style>
 </head>
 <body>
 <header><b>Réa 10</b><nav id="nav"></nav></header>
 <main id="page"></main>
+<script>const cours=[],qcm=[];</script>
+<script src="chocs.js"></script>
 <script>
-const cours=[
-{theme:"Respi",titre:"Mécanique ventilatoire",html:`
-<svg viewBox="0 0 320 210">
-<path d="M160 10V75M160 75L115 105M160 75L205 105" stroke="#4a90b8" stroke-width="12" fill="none"/>
-<path d="M135 60C80 50 45 120 55 190Q100 200 145 170Z M185 60C240 50 275 120 265 190Q220 200 175 170Z" fill="#f4b6b6" opacity=".8"/>
-<text x="175" y="25">Trachée : résistance</text>
-<text x="70" y="208">Poumons : compliance</text>
-</svg>
-<p><b>Pcrête</b> : pression maximale pendant l'insufflation (frottement + élasticité + PEP).</p>
-<p><b>Pplat</b> : pression à la pause inspiratoire, reflet des alvéoles. Objectif ≤ 30 cmH2O.</p>
-<p><b>PEP</b> : pression maintenue en fin d'expiration, souvent 5 cmH2O au départ.</p>
-<p><b>Pression motrice</b> = Pplat − PEP totale. Repère < 15 cmH2O.</p>
-<p><b>Compliance</b> (souplesse) = Vt / pression motrice. Repère 50 à 80 ml/cmH2O.</p>
-<p><b>Résistance</b> = (Pcrête − Pplat) / débit en L/s. Repère 5 à 15 cmH2O/L/s.</p>`},
-
-{theme:"Hémodynamique",titre:"Débit cardiaque et état de choc",html:`
-<svg viewBox="0 0 320 190">
-<path d="M160 160C60 100 90 35 135 45Q155 50 160 68Q170 45 195 45C245 45 255 110 160 160Z" fill="#d9534f"/>
-<path d="M175 55Q180 5 240 20T300 100" stroke="#b52b27" stroke-width="12" fill="none"/>
-<path d="M15 100Q40 20 135 55" stroke="#4a78b8" stroke-width="12" fill="none"/>
-<text x="10" y="125">Veines : précharge</text>
-<text x="105" y="180">Cœur : contractilité</text>
-<text x="200" y="135">Artères : postcharge</text>
-</svg>
-<p><b>Débit cardiaque</b> (L/min) = fréquence cardiaque × volume d'éjection. Norme 4 à 8.</p>
-<p><b>Volume d'éjection</b> : sang éjecté à chaque battement, environ 60 à 100 ml.</p>
-<p><b>Index cardiaque</b> : débit / surface corporelle, 2,5 à 4 L/min/m².</p>
-<p><b>PAM</b> (pression artérielle moyenne) ≈ (systolique + 2 × diastolique) / 3. Objectif initial dans le choc septique : 65 mmHg.</p>
-<p><b>Lactate</b> : marqueur de souffrance des tissus, normale < 2 mmol/L.</p>
-<p><b>Chocs</b> : hypovolémique (volume manquant), cardiogénique (pompe défaillante), distributif (vaisseaux dilatés), obstructif (obstacle : embolie, tamponnade, pneumothorax).</p>`},
-
-{theme:"Rein",titre:"Insuffisance rénale aiguë",html:`
-<svg viewBox="0 0 320 200">
-<path d="M135 30C65 10 45 150 125 165Q165 165 145 120Q120 100 145 80Q170 40 135 30Z" fill="#a0522d"/>
-<path d="M290 88H145" stroke="#b52b27" stroke-width="9"/>
-<path d="M290 106H145" stroke="#4a78b8" stroke-width="9"/>
-<path d="M140 115Q190 130 185 195" stroke="#d4a017" stroke-width="7" fill="none"/>
-<text x="200" y="78">Artère rénale</text>
-<text x="200" y="128">Veine rénale</text>
-<text x="195" y="185">Uretère</text>
-</svg>
-<p><b>Créatinine</b> : déchet éliminé par le rein, environ 45 à 105 µmol/L selon le sexe et le laboratoire.</p>
-<p><b>Diurèse</b> : volume d'urine, rapporté au poids et à l'heure.</p>
-<p><b>KDIGO 1</b> : créatinine +26,5 µmol/L en 48 h ou × 1,5 à 1,9 en 7 jours, ou diurèse < 0,5 ml/kg/h pendant 6 à 12 h.</p>
-<p><b>KDIGO 2</b> : créatinine × 2 à 2,9, ou diurèse < 0,5 pendant 12 h ou plus.</p>
-<p><b>KDIGO 3</b> : créatinine × 3 ou ≥ 354 µmol/L, épuration, diurèse < 0,3 pendant 24 h, ou anurie 12 h.</p>
-<p><b>Urgences</b> (épuration à discuter) : hyperkaliémie, acidose ou surcharge réfractaires, complications de l'urémie.</p>`},
-
-{theme:"Neuro",titre:"Pression intracrânienne",html:`
-<svg viewBox="0 0 320 200">
-<ellipse cx="160" cy="90" rx="115" ry="82" fill="none" stroke="#999" stroke-width="9"/>
-<path d="M80 100C55 55 100 25 135 35C160 10 210 20 220 40C265 45 265 110 225 120C210 150 150 140 135 130C110 145 80 125 80 100Z" fill="#f2a7b5"/>
-<path d="M100 75q30-25 45 5t50-10M110 110q35-20 60 0t55-15" stroke="#c96b7f" stroke-width="3" fill="none"/>
-<path d="M175 130L185 197" stroke="#b52b27" stroke-width="9"/>
-<text x="195" y="190">Sang artériel</text>
-<text x="10" y="190">Crâne rigide</text>
-</svg>
-<p><b>Principe</b> : le crâne contient cerveau, sang et liquide céphalo-rachidien. Si l'un augmente, les autres doivent diminuer, sinon la pression monte.</p>
-<p><b>PIC</b> (pression intracrânienne) : normale 7 à 15 mmHg chez l'adulte couché. Traiter au-delà de 22 chez le traumatisé crânien.</p>
-<p><b>PPC</b> (pression de perfusion cérébrale) = PAM − PIC. Objectif 60 à 70 mmHg après traumatisme crânien.</p>`}
-];
-
-const qcm=[
-{theme:"Respi",q:"Pcrête monte, Pplat stable. Causes possibles ?",r:["Sécrétions","SDRA qui s'aggrave","Sonde mordue"],ok:[0,2],e:"La résistance augmente."},
-{theme:"Hémodynamique",q:"PA 80/50. Quelle est la PAM environ ?",r:["60 mmHg","65 mmHg","70 mmHg"],ok:[0],e:"(80 + 2 × 50) / 3 = 60."},
-{theme:"Rein",q:"70 kg, 25 ml/h d'urine pendant 8 h. Stade KDIGO selon la diurèse ?",r:["1","2","3"],ok:[0],e:"Environ 0,36 ml/kg/h pendant 6 à 12 h."},
-{theme:"Neuro",q:"PAM 80, PIC 25. Que dire ?",r:["PPC à 55 mmHg","PIC trop élevée","PPC dans l'objectif"],ok:[0,1],e:"80 − 25 = 55."}
-];
-
 const page=document.getElementById("page"),nav=document.getElementById("nav");
-const themes=[...new Set(cours.map(c=>c.theme))];
-function bouton(texte,action,parent){const b=document.createElement("button");b.textContent=texte;b.onclick=action;parent.appendChild(b);return b}
+function bouton(t,action,parent){const b=document.createElement("button");b.textContent=t;b.onclick=action;parent.appendChild(b);return b}
+const themes=l=>[...new Set(l.map(x=>x.theme))];
 function liste(t){page.innerHTML="<h2>"+t+"</h2>";cours.filter(c=>c.theme===t).forEach(c=>bouton(c.titre,()=>lire(c),page).className="liste")}
 function lire(c){page.innerHTML="";bouton("← Retour",()=>liste(c.theme),page);page.insertAdjacentHTML("beforeend",'<div class="carte"><h2>'+c.titre+"</h2>"+c.html+"</div>");scrollTo(0,0)}
-function quiz(){page.innerHTML="<h2>QCM</h2><p>Une ou plusieurs réponses.</p>";qcm.forEach(x=>{
-const d=document.createElement("div");d.className="carte";d.innerHTML="<b>"+x.theme+" : "+x.q+"</b>"+x.r.map(r=>'<label><input type="checkbox"> '+r+"</label>").join("");
+function menu(){page.innerHTML="<h2>QCM</h2>";bouton("🔀 Tout mélanger",()=>quiz(qcm),page).className="liste";themes(qcm).forEach(t=>bouton(t,()=>quiz(qcm.filter(q=>q.theme===t)),page).className="liste")}
+function quiz(l){page.innerHTML="";bouton("← Retour",menu,page);[...l].sort(()=>Math.random()-.5).forEach(x=>{
+const d=document.createElement("div");d.className="carte";d.innerHTML="<b>"+x.q+"</b>"+x.r.map(r=>'<label><input type="checkbox"> '+r+"</label>").join("");
 const res=document.createElement("p");
-bouton("Corriger",()=>{const choix=[...d.querySelectorAll("input")].flatMap((i,n)=>i.checked?[n]:[]);res.textContent=(String(choix)===String(x.ok)?"✅ Juste. ":"❌ Réponse : "+x.ok.map(n=>x.r[n]).join(", ")+". ")+x.e},d);
+bouton("Corriger",()=>{const c=[...d.querySelectorAll("input")].flatMap((i,n)=>i.checked?[n]:[]);res.textContent=(String(c)===String(x.ok)?"✅ Juste. ":"❌ Réponse : "+x.ok.map(n=>x.r[n]).join(", ")+". ")+x.e},d);
 d.appendChild(res);page.appendChild(d)})}
-themes.forEach(t=>bouton(t,()=>liste(t),nav));
-bouton("QCM",quiz,nav);
-liste(themes[0]);
+themes(cours).forEach(t=>bouton(t,()=>liste(t),nav));
+bouton("QCM",menu,nav);
+liste(themes(cours)[0]);
 </script>
 </body>
 </html>
