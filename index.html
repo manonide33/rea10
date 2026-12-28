@@ -1,93 +1,112 @@
+Building the new index.html.
+Rewriting the page without the earlier content.
+Décision sur la réécriture du fichier.Voici une nouvelle version en forme de site : onglets par thème, liste des cours, schémas dessinés et onglet QCM. Elle contient un cours par thème pour valider la présentation avant d'en ajouter. Ses cours et QCM sont réécrits, donc garde une copie de ton fichier actuel.
+Dans index.html, clique sur le crayon, efface tout, colle ceci, puis Commit changes :
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Réa 10 min</title>
+<title>Réa 10</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0 auto;max-width:600px;padding:16px;background:#f3f6f8;color:#16232e;line-height:1.55}
-.c{background:#fff;border-radius:14px;padding:16px;margin:12px 0}
-button,summary{font-size:16px;padding:12px;margin:6px 0;border:1px solid #bcd;border-radius:10px;background:#fff;color:#16232e}
-button{display:block;width:100%;text-align:left}
-label{display:block;padding:8px;border-radius:8px}
-pre{background:#eaf2f7;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:13px}
-.ok{background:#d8f3dc}.ko{background:#ffe0e0}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f9;color:#1d2b36;line-height:1.55}
+header{background:#0b4f6c;color:#fff;padding:14px;position:sticky;top:0}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 13px;background:#dbe9f1;color:#0b4f6c;white-space:nowrap}
+main{max-width:720px;margin:auto;padding:14px}
+.carte{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+.liste{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}
+svg{width:100%;height:auto;background:#fafcfd;border-radius:8px}
+svg text{font-size:13px;fill:#1d2b36}
+label{display:block;margin:7px 0}
 </style>
 </head>
 <body>
-<h1>Réa 10 min</h1>
-<div id="app"></div>
+<header><b>Réa 10</b><nav id="nav"></nav></header>
+<main id="page"></main>
 <script>
-const F=[
-{t:"Mécanique ventilatoire",
-cours:`<h3>1. L'idée de départ</h3>
-<p>Le respirateur pousse de l'air dans les poumons. Pour cela, il doit vaincre deux obstacles : le <b>frottement de l'air dans les tuyaux</b> (sonde, bronches) et l'<b>élasticité</b> du poumon et du thorax, comme quand on gonfle un ballon. La mécanique ventilatoire sert à savoir lequel pose problème.</p>
-<p>Les pressions se mesurent en <b>cmH2O</b> (centimètres d'eau).</p>
+const cours=[
+{theme:"Respi",titre:"Mécanique ventilatoire",html:`
+<svg viewBox="0 0 320 210">
+<path d="M160 10V75M160 75L115 105M160 75L205 105" stroke="#4a90b8" stroke-width="12" fill="none"/>
+<path d="M135 60C80 50 45 120 55 190Q100 200 145 170Z M185 60C240 50 275 120 265 190Q220 200 175 170Z" fill="#f4b6b6" opacity=".8"/>
+<text x="175" y="25">Trachée : résistance</text>
+<text x="70" y="208">Poumons : compliance</text>
+</svg>
+<p><b>Pcrête</b> : pression maximale pendant l'insufflation (frottement + élasticité + PEP).</p>
+<p><b>Pplat</b> : pression à la pause inspiratoire, reflet des alvéoles. Objectif ≤ 30 cmH2O.</p>
+<p><b>PEP</b> : pression maintenue en fin d'expiration, souvent 5 cmH2O au départ.</p>
+<p><b>Pression motrice</b> = Pplat − PEP totale. Repère < 15 cmH2O.</p>
+<p><b>Compliance</b> (souplesse) = Vt / pression motrice. Repère 50 à 80 ml/cmH2O.</p>
+<p><b>Résistance</b> = (Pcrête − Pplat) / débit en L/s. Repère 5 à 15 cmH2O/L/s.</p>`},
 
-<h3>2. Les réglages</h3>
-<p><b>Vt (volume courant)</b> : volume d'air insufflé à chaque cycle, en ml. Repère : 6 à 8 ml/kg de poids prédit ; environ 6 en cas de SDRA (syndrome de détresse respiratoire aiguë : poumons inflammatoires et inondés).</p>
-<p><b>Poids prédit</b> : poids théorique calculé avec la taille, car la taille des poumons ne grossit pas avec le poids.<br>Homme : 50 + 0,91 × (taille en cm − 152,4)<br>Femme : 45,5 + 0,91 × (taille en cm − 152,4)</p>
-<p><b>FR (fréquence respiratoire)</b> : cycles par minute. Souvent 12 à 20, jusqu'à 35 dans le SDRA.</p>
-<p><b>FiO2</b> : part d'oxygène dans le gaz inspiré, de 21 % (air) à 100 %. On règle le minimum nécessaire pour l'objectif de SpO2 (souvent 92 à 96 %, 88 à 95 % dans le SDRA).</p>
-<p><b>PEP (pression expiratoire positive)</b> : pression maintenue à la fin de l'expiration pour éviter que les alvéoles se referment. Souvent 5 cmH2O au départ, plus dans le SDRA.</p>
-<p><b>Débit</b> : vitesse à laquelle l'air entre, en L/min. Souvent 40 à 60 en volume contrôlé.</p>
+{theme:"Hémodynamique",titre:"Débit cardiaque et état de choc",html:`
+<svg viewBox="0 0 320 190">
+<path d="M160 160C60 100 90 35 135 45Q155 50 160 68Q170 45 195 45C245 45 255 110 160 160Z" fill="#d9534f"/>
+<path d="M175 55Q180 5 240 20T300 100" stroke="#b52b27" stroke-width="12" fill="none"/>
+<path d="M15 100Q40 20 135 55" stroke="#4a78b8" stroke-width="12" fill="none"/>
+<text x="10" y="125">Veines : précharge</text>
+<text x="105" y="180">Cœur : contractilité</text>
+<text x="200" y="135">Artères : postcharge</text>
+</svg>
+<p><b>Débit cardiaque</b> (L/min) = fréquence cardiaque × volume d'éjection. Norme 4 à 8.</p>
+<p><b>Volume d'éjection</b> : sang éjecté à chaque battement, environ 60 à 100 ml.</p>
+<p><b>Index cardiaque</b> : débit / surface corporelle, 2,5 à 4 L/min/m².</p>
+<p><b>PAM</b> (pression artérielle moyenne) ≈ (systolique + 2 × diastolique) / 3. Objectif initial dans le choc septique : 65 mmHg.</p>
+<p><b>Lactate</b> : marqueur de souffrance des tissus, normale < 2 mmol/L.</p>
+<p><b>Chocs</b> : hypovolémique (volume manquant), cardiogénique (pompe défaillante), distributif (vaisseaux dilatés), obstructif (obstacle : embolie, tamponnade, pneumothorax).</p>`},
 
-<h3>3. Les pressions mesurées</h3>
-<pre>Pression
- Pcrête      /|
-            / |___ Pplat
-      _____/      |
- PEP__|           |____
-      inspiration | pause | expiration</pre>
-<p><b>Pcrête (pression de crête)</b> : pression maximale, quand l'air circule. Elle additionne frottement, élasticité et PEP. Pas de norme isolée : on surveille son évolution.</p>
-<p><b>Pplat (pression de plateau)</b> : pression après une pause en fin d'inspiration. L'air ne bouge plus, donc le frottement disparaît : elle reflète la pression dans les alvéoles. Se mesure chez un patient sans efforts respiratoires. Objectif : 30 cmH2O maximum.</p>
-<p><b>PEP totale</b> : pression réelle dans les alvéoles en fin d'expiration, mesurée par une pause expiratoire.</p>
-<p><b>PEP intrinsèque</b> : PEP totale − PEP réglée. C'est de l'air resté piégé parce que l'expiration n'a pas eu le temps de finir (typique de la BPCO et de l'asthme). Normale : 0. Conséquences possibles : chute de tension, lésion du poumon par surpression.</p>
+{theme:"Rein",titre:"Insuffisance rénale aiguë",html:`
+<svg viewBox="0 0 320 200">
+<path d="M135 30C65 10 45 150 125 165Q165 165 145 120Q120 100 145 80Q170 40 135 30Z" fill="#a0522d"/>
+<path d="M290 88H145" stroke="#b52b27" stroke-width="9"/>
+<path d="M290 106H145" stroke="#4a78b8" stroke-width="9"/>
+<path d="M140 115Q190 130 185 195" stroke="#d4a017" stroke-width="7" fill="none"/>
+<text x="200" y="78">Artère rénale</text>
+<text x="200" y="128">Veine rénale</text>
+<text x="195" y="185">Uretère</text>
+</svg>
+<p><b>Créatinine</b> : déchet éliminé par le rein, environ 45 à 105 µmol/L selon le sexe et le laboratoire.</p>
+<p><b>Diurèse</b> : volume d'urine, rapporté au poids et à l'heure.</p>
+<p><b>KDIGO 1</b> : créatinine +26,5 µmol/L en 48 h ou × 1,5 à 1,9 en 7 jours, ou diurèse < 0,5 ml/kg/h pendant 6 à 12 h.</p>
+<p><b>KDIGO 2</b> : créatinine × 2 à 2,9, ou diurèse < 0,5 pendant 12 h ou plus.</p>
+<p><b>KDIGO 3</b> : créatinine × 3 ou ≥ 354 µmol/L, épuration, diurèse < 0,3 pendant 24 h, ou anurie 12 h.</p>
+<p><b>Urgences</b> (épuration à discuter) : hyperkaliémie, acidose ou surcharge réfractaires, complications de l'urémie.</p>`},
 
-<h3>4. Les trois calculs</h3>
-<p><b>Pression motrice = Pplat − PEP totale</b> (cmH2O)<br>C'est la pression qu'il faut ajouter pour faire entrer le Vt, donc l'étirement imposé au poumon à chaque cycle. Repère : moins de 15 cmH2O (seuil indicatif).</p>
-<p><b>Compliance = Vt / pression motrice</b> (ml/cmH2O)<br>C'est la souplesse : combien de ml entrent pour 1 cmH2O. Repère chez l'adulte ventilé aux poumons sains : environ 50 à 80. Basse = poumon ou thorax raide (SDRA, œdème, fibrose, obésité, ventre tendu).</p>
-<p><b>Résistance = (Pcrête − Pplat) / débit</b> (cmH2O/L/s)<br>C'est la gêne au passage de l'air. Repère chez un patient intubé : environ 5 à 15. Élevée = sécrétions, sonde coudée ou mordue, bronchospasme.<br>Attention : le débit doit être en L/s (60 L/min = 1 L/s), mesuré en volume contrôlé à débit constant.</p>
-
-<h3>5. Pour raisonner</h3>
-<p>Pcrête monte et Pplat stable : problème de <b>résistance</b> (les tuyaux).<br>Pcrête et Pplat montent ensemble : problème de <b>compliance</b> (poumon ou paroi), ou air piégé.</p>`,
-qcm:[
-{q:"Vt 420 ml, PEP totale 10, Pplat 28, Pcrête 38, débit 60 L/min.",c:["Pression motrice = 18 cmH2O","Compliance ≈ 23 ml/cmH2O","Résistance = 10 cmH2O/L/s","Compliance = 15 ml/cmH2O"],ok:[0,1,2],e:"28−10 = 18 ; 420/18 ≈ 23 ; (38−28)/1 L/s = 10."},
-{q:"Qu'est-ce qui oriente vers une PEP intrinsèque ?",c:["Débit expiratoire non nul en fin d'expiration","Efforts du patient sans cycle déclenché","Allongement du temps expiratoire","Hypotension chez un BPCO ventilé"],ok:[0,1,3],e:"Allonger le temps expiratoire la réduit."}],
-cas:[
-["Homme de 1,70 m, SDRA, avec les valeurs du QCM 1. Calcule le poids prédit et le Vt en ml/kg.","50 + 0,91 × (170 − 152,4) ≈ 66 kg. 420 ml ≈ 6,4 ml/kg."],
-["La pression motrice est à 18. Quelle piste discuter avec le médecin ?","Baisser le Vt. À 360 ml et compliance inchangée : 360/23 ≈ 16 cmH2O. Surveiller PaCO2 et pH. La PEP se réévalue aussi selon son effet sur la compliance, l'oxygénation et l'hémodynamique."],
-["Brutalement : Pcrête 55, Pplat 29, SpO2 en baisse. Ton raisonnement ?","L'écart passe de 10 à 26 : problème résistif (sécrétions, sonde coudée ou mordue, bronchospasme). Devant une désaturation : appeler, évaluer le patient, vérifier sonde et circuit, ventiler au ballon si besoin."]]},
-{t:"Hémodynamique et débit cardiaque",
-cours:`<h3>1. Les équations</h3><pre>DC = VES × FC
-PAM − POD = DC × RVS
-TaO2 = DC × CaO2
-CaO2 = 1,34 × Hb(g/dl) × SaO2 + 0,003 × PaO2</pre>
-<h3>2. Frank-Starling</h3><pre>VES |           ______  plateau : précharge-indépendant
-    |        /
-    |     /   pente : précharge-dépendant
-    |___/________________ précharge</pre>
-<p>Être précharge-dépendant ne veut pas dire qu'il faut remplir : il faut aussi une hypoperfusion et un bénéfice supérieur au risque.</p>
-<h3>3. Lever de jambes passif</h3><p>Il simule un remplissage réversible. Une hausse d'au moins 10 % de l'ITV ou du débit prédit la réponse. La PAM seule ne suffit pas.</p>
-<h3>4. Échographie</h3><p>VES = surface de la chambre de chasse (π × d²/4) × ITV sous-aortique. La FEVG est un rapport (VES / volume télédiastolique) : ce n'est pas un débit, et elle dépend des conditions de charge.</p>`,
-qcm:[
-{q:"Qu'est-ce qui augmente le plus le transport en O2 d'un patient à SaO2 95 %, Hb 7 g/dl, débit bas ?",c:["Augmenter la PaO2 de 90 à 200 mmHg","Augmenter le débit cardiaque de 30 %","Augmenter l'Hb de 7 à 9 g/dl","Aucune de ces mesures ne change le TaO2"],ok:[1],e:"Débit : +30 %. Hb de 7 à 9 : environ +28 %. PaO2 : gain d'environ 5 % (dissous et saturation). Cela ne dit pas quelle mesure est indiquée."},
-{q:"À propos de la FEVG :",c:["Une FEVG à 60 % garantit un débit normal","Elle dépend de la postcharge","Une FEVG basse peut coexister avec un débit conservé","Elle mesure la précharge"],ok:[1,2],e:"Un ventricule dilaté peut éjecter un volume normal avec une FEVG basse."}],
-cas:[
-["Choc septique, PAM 58, FC 120, FEVG 60 %, diamètre de chambre de chasse 2 cm, ITV 12 cm. Calcule le débit.","Surface 3,14 cm² × 12 ≈ 38 ml. × 120 ≈ 4,5 L/min. VES bas malgré une FEVG normale."],
-["Au lever de jambes, l'ITV passe de 12 à 14,5 cm. Conclusion ?","+21 % : précharge-dépendant. Un remplissage se discute, avec réévaluation du débit, de la perfusion et de la tolérance."],
-["Après remplissage : débit 6 L/min, PAM 58. Et maintenant ?","PAM basse avec débit correct : vasoplégie. La noradrénaline est le vasopresseur de première intention, cible initiale de PAM 65 mmHg, sur prescription. Elle ne doit pas attendre la fin du remplissage."]]}
+{theme:"Neuro",titre:"Pression intracrânienne",html:`
+<svg viewBox="0 0 320 200">
+<ellipse cx="160" cy="90" rx="115" ry="82" fill="none" stroke="#999" stroke-width="9"/>
+<path d="M80 100C55 55 100 25 135 35C160 10 210 20 220 40C265 45 265 110 225 120C210 150 150 140 135 130C110 145 80 125 80 100Z" fill="#f2a7b5"/>
+<path d="M100 75q30-25 45 5t50-10M110 110q35-20 60 0t55-15" stroke="#c96b7f" stroke-width="3" fill="none"/>
+<path d="M175 130L185 197" stroke="#b52b27" stroke-width="9"/>
+<text x="195" y="190">Sang artériel</text>
+<text x="10" y="190">Crâne rigide</text>
+</svg>
+<p><b>Principe</b> : le crâne contient cerveau, sang et liquide céphalo-rachidien. Si l'un augmente, les autres doivent diminuer, sinon la pression monte.</p>
+<p><b>PIC</b> (pression intracrânienne) : normale 7 à 15 mmHg chez l'adulte couché. Traiter au-delà de 22 chez le traumatisé crânien.</p>
+<p><b>PPC</b> (pression de perfusion cérébrale) = PAM − PIC. Objectif 60 à 70 mmHg après traumatisme crânien.</p>`}
 ];
-const A=document.getElementById('app');
-function home(){A.innerHTML=F.map((f,i)=>`<button onclick="show(${i})">${f.t}</button>`).join('');scrollTo(0,0)}
-function show(i){const f=F[i];
-A.innerHTML=`<button onclick="home()">← Accueil</button><div class="c"><h2>${f.t}</h2>${f.cours}</div>`+
-f.qcm.map((q,n)=>`<div class="c" id="q${n}"><b>QCM ${n+1} (plusieurs réponses possibles)</b><p>${q.q}</p>${q.c.map(c=>`<label><input type="checkbox"> ${c}</label>`).join('')}<button onclick="corr(${i},${n})">Corriger</button><p></p></div>`).join('')+
-`<div class="c"><b>Cas clinique</b>${f.cas.map(c=>`<p>${c[0]}</p><details><summary>Voir la réponse</summary><p>${c[1]}</p></details>`).join('')}</div>`;scrollTo(0,0)}
-function corr(i,n){const q=F[i].qcm[n],d=document.getElementById('q'+n);
-d.querySelectorAll('label').forEach((l,j)=>{const bon=q.ok.includes(j);l.className=bon?'ok':(l.firstChild.checked?'ko':'')});
-d.lastElementChild.textContent=q.e}
-home();
+
+const qcm=[
+{theme:"Respi",q:"Pcrête monte, Pplat stable. Causes possibles ?",r:["Sécrétions","SDRA qui s'aggrave","Sonde mordue"],ok:[0,2],e:"La résistance augmente."},
+{theme:"Hémodynamique",q:"PA 80/50. Quelle est la PAM environ ?",r:["60 mmHg","65 mmHg","70 mmHg"],ok:[0],e:"(80 + 2 × 50) / 3 = 60."},
+{theme:"Rein",q:"70 kg, 25 ml/h d'urine pendant 8 h. Stade KDIGO selon la diurèse ?",r:["1","2","3"],ok:[0],e:"Environ 0,36 ml/kg/h pendant 6 à 12 h."},
+{theme:"Neuro",q:"PAM 80, PIC 25. Que dire ?",r:["PPC à 55 mmHg","PIC trop élevée","PPC dans l'objectif"],ok:[0,1],e:"80 − 25 = 55."}
+];
+
+const page=document.getElementById("page"),nav=document.getElementById("nav");
+const themes=[...new Set(cours.map(c=>c.theme))];
+function bouton(texte,action,parent){const b=document.createElement("button");b.textContent=texte;b.onclick=action;parent.appendChild(b);return b}
+function liste(t){page.innerHTML="<h2>"+t+"</h2>";cours.filter(c=>c.theme===t).forEach(c=>bouton(c.titre,()=>lire(c),page).className="liste")}
+function lire(c){page.innerHTML="";bouton("← Retour",()=>liste(c.theme),page);page.insertAdjacentHTML("beforeend",'<div class="carte"><h2>'+c.titre+"</h2>"+c.html+"</div>");scrollTo(0,0)}
+function quiz(){page.innerHTML="<h2>QCM</h2><p>Une ou plusieurs réponses.</p>";qcm.forEach(x=>{
+const d=document.createElement("div");d.className="carte";d.innerHTML="<b>"+x.theme+" : "+x.q+"</b>"+x.r.map(r=>'<label><input type="checkbox"> '+r+"</label>").join("");
+const res=document.createElement("p");
+bouton("Corriger",()=>{const choix=[...d.querySelectorAll("input")].flatMap((i,n)=>i.checked?[n]:[]);res.textContent=(String(choix)===String(x.ok)?"✅ Juste. ":"❌ Réponse : "+x.ok.map(n=>x.r[n]).join(", ")+". ")+x.e},d);
+d.appendChild(res);page.appendChild(d)})}
+themes.forEach(t=>bouton(t,()=>liste(t),nav));
+bouton("QCM",quiz,nav);
+liste(themes[0]);
 </script>
 </body>
 </html>
