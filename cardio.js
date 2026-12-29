@@ -161,23 +161,3 @@ const dessin=`<a href="coeur-fr.png" target="_blank"><img src="coeur-fr.png" alt
 const c=cours.find(x=>x.theme==="Cardio"&&x.titre==="Anatomie du cœur");
 if(c)c.html=c.html.replace(/(à gauche du dessin\) :<\/p>)(<svg[\s\S]*?<\/svg>|<img[^>]*>)(<p><small>[\s\S]*?<\/small><\/p>)?/,(m,debut)=>debut+dessin);
 }
-{
-const ancienne=liste;
-liste=function(t){
-if(t!=="Cardio")return ancienne(t);
-page.innerHTML="<h2>Cardio</h2>";
-let ouvert="";
-["Rappel","ECG"].forEach(p=>{
-const zone=document.createElement("div");
-bouton(p,()=>{
-const fermer=ouvert===p;
-page.querySelectorAll(".sous-liste").forEach(z=>z.innerHTML="");
-ouvert=fermer?"":p;
-if(!fermer)cours.filter(c=>c.theme==="Cardio"&&c.partie===p).forEach(c=>bouton(c.titre,()=>lire(c),zone).className="liste");
-},page).className="liste";
-zone.className="sous-liste";
-zone.style.marginLeft="20px";
-page.append(zone);
-});
-};
-}
