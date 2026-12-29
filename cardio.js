@@ -104,3 +104,55 @@ fiche("Sous-décalage du segment ST","Évoque une ischémie.","Souffrance surtou
 fiche("Hyperkaliémie","Excès de potassium, risque de troubles du rythme mortels.","Le potassium modifie la repolarisation puis la conduction.","T amples, pointues et étroites ; puis P aplatie et QRS élargi.","Urgence : gluconate ou chlorure de calcium, insuline + glucose, salbutamol, épuration si besoin, sur prescription.",seq(.8,s=>[P(s,.06),Q(s+.18,0),t=>tri(t,s+.45,.08,1)]))
 );
 }
+{
+document.head.insertAdjacentHTML("beforeend","<style>h2,h3,h4{color:#8b0000}</style>");
+
+// Sous-onglets cliquables
+liste=function(t){
+page.innerHTML="<h2>"+t+"</h2>";
+const l=cours.filter(c=>c.theme===t);
+const parties=[...new Set(l.map(c=>c.partie).filter(p=>p))];
+const barre=document.createElement("div"),zone=document.createElement("div");
+page.append(barre,zone);
+const montrer=cs=>{zone.innerHTML="";cs.forEach(c=>bouton(c.titre,()=>lire(c),zone).className="liste")};
+if(!parties.length)return montrer(l);
+parties.forEach(p=>bouton(p,()=>{zone.dataset.p=p;montrer(l.filter(c=>c.partie===p))},barre));
+zone.innerHTML="<p>Choisis un sous-onglet.</p>";
+};
+
+const T=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}"/>`;
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const S=(h,x)=>`<svg viewBox="0 0 360 ${h}" style="max-width:360px;display:block;margin:auto">${x}</svg>`;
+const V="#8a5a00";
+
+const coeurValves=S(325,
+R(20,80,100,75,"#b9d3f0")+R(240,80,100,75,"#f4b8b8")+R(20,175,140,100,"#b9d3f0")+R(200,175,140,100,"#f4b8b8")+
+R(130,30,34,150,"#8fb4e3")+R(196,30,34,150,"#e99090")+
+L("M45 165H105",V,7)+L("M130 162H164",V,7)+L("M196 162H230",V,7)+L("M255 165H315",V,7)+
+T(70,120,"OD")+T(290,120,"OG")+T(80,230,"VD")+T(275,230,"VG")+T(135,22,"Artère pulm.")+T(225,22,"Aorte")+
+T(75,150,"①")+T(147,150,"②")+T(213,150,"③")+T(285,150,"④")+
+T(180,298,"① Tricuspide   ② Pulmonaire")+T(180,318,"③ Aortique   ④ Mitrale"));
+
+const conduction=S(330,
+`<path d="M180 300C60 250 30 130 80 70C120 30 165 55 180 75C200 45 280 40 310 100C335 180 270 260 180 300Z" fill="#fde0e0" stroke="#8e1b10"/>`+
+L("M105 90Q150 100 170 150M105 90Q190 60 255 100","#e0a100",3)+
+L("M170 150L185 185L150 235L120 215M185 185L215 240L260 205","#e0a100",5)+
+`<circle cx="105" cy="90" r="11" fill="#2a7d46"/><circle cx="170" cy="150" r="11" fill="#2465b0"/>`+
+T(105,120,"① Sinusal")+T(120,155,"② AV")+T(225,180,"③ His")+T(110,255,"④ Br. droite")+T(260,265,"④ Br. gauche")+T(180,322,"⑤ Purkinje : dans les parois"));
+
+const maj=(titre,f)=>{const c=cours.find(x=>x.theme==="Cardio"&&x.titre===titre);if(c)c.html=f(c.html)};
+
+maj("Anatomie du cœur",h=>h
+.replace('<svg viewBox="0 0 360 390">','<svg viewBox="0 0 360 390" style="max-width:240px;display:block;margin:auto">')
+.replace("<h3>Les valves</h3>","<h3>Les valves</h3><p>Position dans le cœur (le côté droit du patient est à gauche du dessin) :</p>"+coeurValves+"<p>Nombre de feuillets :</p>")
+.replace(/<p><b>Dominance<\/b>[\s\S]*?<\/p>/,"<p><b>Dominance</b> : l'IVP (interventriculaire postérieure) est l'artère qui descend à l'arrière du cœur, entre les deux ventricules. Elle ne naît pas de la même coronaire chez tout le monde. Si elle vient de la coronaire droite (cas le plus fréquent), on parle de dominance droite. Si elle vient de la circonflexe, de dominance gauche. Si les deux y participent, de réseau équilibré.</p>"));
+
+maj("Physiologie cardiaque",h=>h
+.replace("La systole auriculaire termine le remplissage.","</p><p>Pendant la diastole, le sang coule d'abord tout seul des oreillettes vers les ventricules. À la fin, les oreillettes se contractent (<b>systole auriculaire</b>) et poussent un complément de sang dans les ventricules, environ 20 à 30 % du remplissage. En fibrillation atriale, cette contraction disparaît : le débit peut baisser, surtout si le cœur est fragile.")
+.replace(/<p><b>Loi de Frank-Starling<\/b>[\s\S]*?<\/p>/,"<h3>Loi de Frank-Starling</h3><p>Le cœur éjecte d'autant plus qu'il se remplit, comme un élastique qui revient plus fort quand on l'étire davantage.</p><p><b>Partie montante de la courbe</b> : le patient est précharge-dépendant. Un remplissage augmente le VES.</p><p><b>Plateau</b> : remplir n'apporte presque plus rien. Le liquide s'accumule en amont, avec un risque d'œdème pulmonaire.</p><p><b>Cœur défaillant</b> : la courbe est plus basse et le plateau arrive plus tôt.</p>")
+.replace(/<p><b>CaO2 =[\s\S]*?250 mL\/min\.<\/p>/,"<p><b>CaO2</b> = <b>contenu artériel en oxygène</b> : la quantité d'O2 présente dans 100 mL de sang artériel. Presque tout est fixé sur l'hémoglobine, très peu est dissous.<br><b>CaO2 = 1,34 × Hb (g/dL) × SaO2 + 0,003 × PaO2 (mmHg)</b>, SaO2 écrite en fraction (98 % = 0,98). Environ 20 mL/dL.<br>Exemple : Hb 15, SaO2 0,98, PaO2 95 : 19,7 + 0,3 = 20 mL/dL.</p><p><b>DaO2</b> = <b>délivrance (transport) artérielle en oxygène</b> : la quantité d'O2 envoyée aux organes chaque minute.<br><b>DaO2 = DC × CaO2 × 10</b>. Avec DC 5 L/min et CaO2 20 : environ 1000 mL/min.<br>Elle baisse si le débit, l'Hb ou la SaO2 baissent.</p><p><b>VO2</b> : O2 consommé par les organes, environ 250 mL/min.</p>")
+.replace(/<h3>Lactate<\/h3>[\s\S]*?<\/p>/,"<h3>Lactates</h3><p><b>Définition</b> : produit de la transformation du glucose. Les cellules en fabriquent davantage quand elles manquent d'O2 (métabolisme anaérobie).<br><b>Élimination</b> : surtout par le foie, aussi par les reins.<br><b>Normes</b> : moins de 2 mmol/L. Au-delà de 2 : hyperlactatémie. À partir de 4 : élévation sévère.</p><p><b>Causes avec hypoperfusion ou hypoxie</b> : états de choc, arrêt cardiaque, ischémie d'un organe ou d'un membre.<br><b>Autres causes</b> : adrénaline, insuffisance hépatique, metformine, convulsions.</p><p><b>Surveillance</b> : contrôler toutes les 2 à 4 heures s'ils sont élevés. Une baisse est bon signe. Un garrot prolongé peut fausser le résultat.</p>"));
+
+maj("L'ECG normal",h=>h.replace("<h3>Conduction</h3>","<h3>Conduction</h3>"+conduction+"<p>① Le nœud sinusal donne le rythme : <b>onde P</b>.<br>② Le nœud AV freine l'influx pour laisser les ventricules se remplir : <b>PR</b>.<br>③ ④ ⑤ His, branches et Purkinje activent les ventricules : <b>QRS</b>.</p>"));
+}
