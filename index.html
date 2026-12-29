@@ -12,20 +12,57 @@ button{font:inherit;border:0;border-radius:8px;padding:9px 13px;background:#dbe9
 main{max-width:720px;margin:auto;padding:14px}
 .carte{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
 .liste{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}
+h2,h3,h4{color:#8b0000}
 svg{width:100%;height:auto}svg text{font-size:12px;fill:#1d2b36}
+img{max-width:100%;height:auto}
 label{display:block;margin:7px 0}
 </style>
 </head>
 <body>
-<header><b>Réa 10</b><nav id="nav"></nav></header>
+<header><b>Réa 10</b> <small>v24</small><nav id="nav"></nav></header>
 <main id="page"></main>
 <script>const cours=[],qcm=[];</script>
-<script src="chocs.js"></script>
-<script src="cardio.js?v=20"></script>
-<script src="medicaments.js?v=2"></script>
-<script src="vocabulaire.js?v=2"></script>
-<script src="qcm.js?v=2"></script>
+<script src="chocs.js?v=24"></script>
+<script src="cardio.js?v=24"></script>
+<script src="medicaments.js?v=24"></script>
+<script src="vocabulaire.js?v=24"></script>
+<script src="qcm.js?v=24"></script>
 <script>
+// Corrections des fiches
+{
+const est=(c,theme,motif)=>c.theme===theme&&motif.test(c.titre);
+
+for(let i=cours.length-1;i>=0;i--)if(est(cours[i],"Chocs",/définition/i))cours.splice(i,1);
+
+const defs=cours.filter(c=>est(c,"Médicaments",/comprendre|lexique/i));
+if(defs.length){
+defs[0].titre="Définitions et lexique médical (à lire en premier)";
+defs.slice(1).forEach(d=>{defs[0].html+=d.html;cours.splice(cours.indexOf(d),1)});
+}
+
+const infos=[
+["noradrénaline","Foie et reins","G5 % de préférence, ou NaCl 0,9 %","24 h à 25 °C. Certaines marques : 48 h (testé entre 4 et 40 µg/mL)"],
+["adrénaline","Foie et reins","NaCl 0,9 %","Variable selon la marque : d'immédiat à 48 h (données à 0,1 mg/mL). Vérifier la notice de l'ampoule"],
+["dobutamine","Foie","G5 % ou NaCl 0,9 %","Variable selon la marque : d'immédiat à 48 h à 25 °C"],
+["propofol","Foie surtout","Pur en général. Si dilution : G5 % (certaines marques acceptent le NaCl 0,9 %), au minimum 2 mg/mL","Dilué : 6 h. Pur : changer seringue et tubulure après 12 h"],
+["midazolam","Foie (métabolite actif)","NaCl 0,9 % ou G5 %","24 h à température ambiante"],
+["sufentanil","Foie","NaCl 0,9 % ou G5 %","24 h (certaines marques : 72 h)"],
+["kétamine","Foie (métabolite actif)","NaCl 0,9 % ou G5 %","48 à 72 h à 25 °C selon la marque"],
+["rocuronium","Peu transformé, capté par le foie","NaCl 0,9 % ou G5 %","72 h"],
+["suxaméthonium","Sang (plasma)","Injecté pur en bolus","À utiliser immédiatement après ouverture. Ampoules au réfrigérateur (2 à 8 °C)"]
+];
+
+cours.forEach(c=>{
+if(c.theme!=="Médicaments"||defs.includes(c))return;
+const info=infos.find(x=>c.titre.toLowerCase().includes(x[0]));
+if(!info)return;
+const [,organes,solvant,duree]=info;
+c.html=c.html.replace(/Transformé par : [\s\S]*?(?=<br|<\/p|<\/li|\n)/,"Transformé par : "+organes)
+.replace(/\s*\(?(?:par )?(?:les |des )?(?:enzymes? )?\b(?:MAO|COMT)\b(?:\s*(?:et|,|\/)\s*(?:la )?(?:MAO|COMT)\b)?\)?/g,"");
+if(!c.html.includes("Dilution et stabilité"))c.html+="<h3>Dilution et stabilité</h3><p><b>Solvant :</b> "+solvant+"<br><b>Stabilité :</b> "+duree+"</p><p><small>Données des notices officielles. Utiliser sans délai et suivre le protocole du service.</small></p>";
+});
+}
+
 const page=document.getElementById("page"),nav=document.getElementById("nav");
 function bouton(t,action,parent){const b=document.createElement("button");b.textContent=t;b.onclick=action;parent.appendChild(b);return b}
 const themes=l=>[...new Set(l.map(x=>x.theme))];
