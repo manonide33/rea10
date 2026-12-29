@@ -29,7 +29,30 @@ label{display:block;margin:7px 0}
 const page=document.getElementById("page"),nav=document.getElementById("nav");
 function bouton(t,action,parent){const b=document.createElement("button");b.textContent=t;b.onclick=action;parent.appendChild(b);return b}
 const themes=l=>[...new Set(l.map(x=>x.theme))];
-function liste(t){page.innerHTML="<h2>"+t+"</h2>";const l=cours.filter(c=>c.theme===t);[...new Set(l.map(c=>c.partie))].forEach(p=>{if(p)page.insertAdjacentHTML("beforeend","<h3>"+p+"</h3>");l.filter(c=>c.partie===p).forEach(c=>bouton(c.titre,()=>lire(c),page).className="liste")})}
+function liste(t){
+page.innerHTML="<h2>"+t+"</h2>";
+const l=cours.filter(c=>c.theme===t);
+let ouvert="";
+[...new Set(l.map(c=>c.partie))].forEach(p=>{
+const fiches=l.filter(c=>c.partie===p);
+const afficher=zone=>fiches.forEach(c=>bouton(c.titre,()=>lire(c),zone).className="liste");
+if(t!=="Cardio"||!p){
+if(p)page.insertAdjacentHTML("beforeend","<h3>"+p+"</h3>");
+afficher(page);
+return;
+}
+const zone=document.createElement("div");
+zone.className="sous-liste";
+zone.style.marginLeft="20px";
+bouton(p+" ▾",()=>{
+const fermer=ouvert===p;
+page.querySelectorAll(".sous-liste").forEach(z=>z.innerHTML="");
+ouvert=fermer?"":p;
+if(!fermer)afficher(zone);
+},page).className="liste";
+page.appendChild(zone);
+});
+}
 function lire(c){page.innerHTML="";bouton("← Retour",()=>liste(c.theme),page);page.insertAdjacentHTML("beforeend",'<div class="carte"><h2>'+c.titre+"</h2>"+c.html+"</div>");scrollTo(0,0)}
 function menu(){page.innerHTML="<h2>QCM</h2>";bouton("🔀 Tout mélanger",()=>quiz(qcm),page).className="liste";themes(qcm).forEach(t=>bouton(t,()=>quiz(qcm.filter(q=>q.theme===t)),page).className="liste")}
 function quiz(l){
