@@ -157,22 +157,7 @@ maj("Physiologie cardiaque",h=>h
 maj("L'ECG normal",h=>h.replace("<h3>Conduction</h3>","<h3>Conduction</h3>"+conduction+"<p>① Le nœud sinusal donne le rythme : <b>onde P</b>.<br>② Le nœud AV freine l'influx pour laisser les ventricules se remplir : <b>PR</b>.<br>③ ④ ⑤ His, branches et Purkinje activent les ventricules : <b>QRS</b>.</p>"));
 }
 {
-const R=(x,y,w,h,c="#fff")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
-const T=(x,y,a,b)=>`<text x="${x}" y="${y}">${a}</text>`+(b?`<text x="${x}" y="${y+29}">${b}</text>`:"");
-const A="#ff8080",O="#b3b3ff",V="#8080e5";
-const dessin=`<svg viewBox="0 0 960 990" style="width:100%;max-width:520px;display:block;margin:auto;background:#fff">
-<image href="coeur.png?v=1" width="960" height="990" preserveAspectRatio="none"/>`+
-R(190,12,150,66)+R(440,166,76,32,A)+R(724,176,152,33)+R(754,208,96,32)+R(786,294,150,61)+
-R(512,385,60,29,O)+R(500,413,87,31,O)+R(264,438,90,60,O)+R(855,460,90,62)+R(855,612,90,62)+
-R(632,618,94,60,V)+R(438,698,100,60,V)+R(15,616,152,62)+R(40,716,130,64)+R(150,924,250,38)+
-`<g font-family="Arial" font-size="26" text-anchor="middle" fill="#000">`+
-T(267,40,"Veine cave","supérieure")+T(478,190,"Aorte")+T(800,202,"Artère","pulmonaire")+
-T(861,320,"Veine","pulmonaire")+T(543,408,"Oreillette","gauche")+T(308,462,"Oreillette","droite")+
-T(900,486,"Valve","mitrale")+T(900,638,"Valve","aortique")+T(678,642,"Ventricule","gauche")+
-T(488,722,"Ventricule","droit")+T(91,641,"Valve","pulmonaire")+T(105,742,"Valve","tricuspide")+
-T(274,949,"Veine cave inférieure")+
-`</g></svg><p><small>D'après Wapcaplet, Wikimedia Commons, CC BY-SA 3.0. Légendes traduites en français.</small></p>`;
-
+const dessin=`<a href="coeur-fr.png" target="_blank"><img src="coeur-fr.png" alt="Schéma du cœur et des valves" style="width:100%;max-width:700px;display:block;margin:auto;background:#fff"></a><p><small>Source : Wikimedia Commons. Touchez l'image pour l'agrandir.</small></p>`;
 const c=cours.find(x=>x.theme==="Cardio"&&x.titre==="Anatomie du cœur");
-if(c)c.html=c.html.replace(/(à gauche du dessin\) :<\/p>)(<svg[\s\S]*?<\/svg>|<img[^>]*>(<p><small>[\s\S]*?<\/small><\/p>)?)/,(m,debut)=>debut+dessin);
+if(c)c.html=c.html.replace(/(à gauche du dessin\) :<\/p>)(<svg[\s\S]*?<\/svg>|<img[^>]*>)(<p><small>[\s\S]*?<\/small><\/p>)?/,(m,debut)=>debut+dessin);
 }
