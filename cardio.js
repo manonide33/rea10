@@ -161,3 +161,42 @@ const dessin=`<a href="coeur-fr.png" target="_blank"><img src="coeur-fr.png" alt
 const c=cours.find(x=>x.theme==="Cardio"&&x.titre==="Anatomie du cœur");
 if(c)c.html=c.html.replace(/(à gauche du dessin\) :<\/p>)(<svg[\s\S]*?<\/svg>|<img[^>]*>)(<p><small>[\s\S]*?<\/small><\/p>)?/,(m,debut)=>debut+dessin);
 }
+{
+const trouver=(theme,debut)=>cours.findIndex(c=>c.theme===theme&&c.titre.startsWith(debut));
+
+// Retirer la fiche Définitions des chocs
+let i=trouver("Chocs","Définitions");
+if(i>-1)cours.splice(i,1);
+
+// Fusionner les deux fiches de définitions
+const a=trouver("Médicaments","Comprendre les termes");
+const b=trouver("Médicaments","Lexique médical");
+if(a>-1&&b>-1){
+cours[a].titre="Définitions et lexique médical (à lire en premier)";
+cours[a].html+=cours[b].html;
+cours.splice(b,1);
+}
+
+// [organes de transformation, solvant, stabilité]
+const infos={
+"Noradrénaline":["Foie et reins","G5 % de préférence, ou NaCl 0,9 %","24 h à 25 °C. Certaines marques : 48 h (testé entre 4 et 40 µg/mL)"],
+"Adrénaline":["Foie et reins","NaCl 0,9 %","Variable selon la marque : d'immédiat à 48 h (données à 0,1 mg/mL). Vérifier la notice de l'ampoule"],
+"Dobutamine":["Foie","G5 % ou NaCl 0,9 %","Variable selon la marque : d'immédiat à 48 h à 25 °C"],
+"Propofol":["Foie surtout","Pur en général. Si dilution : G5 % (certaines marques acceptent le NaCl 0,9 %), au minimum 2 mg/mL","Dilué : 6 h. Pur : changer seringue et tubulure après 12 h"],
+"Midazolam":["Foie (métabolite actif)","NaCl 0,9 % ou G5 %","24 h à température ambiante"],
+"Sufentanil":["Foie","NaCl 0,9 % ou G5 %","24 h (certaines marques : 72 h)"],
+"Kétamine":["Foie (métabolite actif)","NaCl 0,9 % ou G5 %","48 à 72 h à 25 °C selon la marque"],
+"Rocuronium":["Peu transformé, capté par le foie","NaCl 0,9 % ou G5 %","72 h"],
+"Suxaméthonium":["Sang (plasma)","Injecté pur en bolus","À utiliser immédiatement après ouverture. Ampoules au réfrigérateur (2 à 8 °C)"]
+};
+
+cours.forEach(c=>{
+const nom=Object.keys(infos).find(n=>c.theme==="Médicaments"&&c.titre.startsWith(n));
+if(!nom)return;
+const [organes,solvant,duree]=infos[nom];
+c.html=c.html.replace(/Transformé par : [\s\S]*?(?=<br|<\/p|\n)/,"Transformé par : "+organes);
+const bloc="<h3>Dilution et stabilité</h3><p><b>Solvant :</b> "+solvant+"<br><b>Stabilité :</b> "+duree+"</p><p><small>Données des notices officielles. D'un point de vue microbiologique, utiliser sans délai et suivre le protocole du service.</small></p>";
+const repere=/<h[2-4][^>]*>Effets indésirables/;
+c.html=repere.test(c.html)?c.html.replace(repere,m=>bloc+m):c.html+bloc;
+});
+}
